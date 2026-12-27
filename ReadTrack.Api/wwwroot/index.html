@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Organize sua biblioteca, encontre livros e conheça as obras de cada autor no ReadTrack.">
+  <title>Minha biblioteca · ReadTrack</title>
+  <link rel="icon" href="/art/mark.svg">
+  <link rel="preload" href="/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#catalogo">Ir para o catálogo</a>
+<header>
+  <div class="wrap head">
+    <a href="#biblioteca" class="brand"><img src="/art/mark.svg" alt="" width="38" height="38">ReadTrack</a>
+    <nav aria-label="Principal">
+      <a href="#biblioteca"><svg><use href="/art/icons.svg#books"/></svg>Biblioteca</a>
+      <a href="#autores"><svg><use href="/art/icons.svg#authors"/></svg>Autores</a>
+      <a href="#favoritos"><svg><use href="/art/icons.svg#heart"/></svg>Favoritos</a>
+    </nav>
+    <div class="actions">
+      <button id="theme" class="icon" aria-label="Ativar tema escuro"><svg><use href="/art/icons.svg#moon"/></svg></button>
+      <button id="new" class="primary" disabled><svg><use href="/art/icons.svg#plus"/></svg><span>Novo livro</span></button>
+    </div>
+  </div>
+</header>
+<main id="catalogo" class="wrap" tabindex="-1">
+  <section class="banner" aria-labelledby="title">
+    <h1 id="title">Minha biblioteca</h1>
+    <div class="stats">
+      <span><svg><use href="/art/icons.svg#book"/></svg><span id="books">Livros</span></span>
+      <span><svg><use href="/art/icons.svg#authors"/></svg><span id="authors">Autores</span></span>
+      <span><svg><use href="/art/icons.svg#page"/></svg><span id="pages">Páginas</span></span>
+    </div>
+  </section>
+  <div class="toolbar">
+    <label class="search control"><svg><use href="/art/icons.svg#search"/></svg><input type="search" id="search" aria-label="Buscar por título ou autor" placeholder="Buscar por título ou autor..." autocomplete="off"></label>
+    <button class="control" id="filters"><svg><use href="/art/icons.svg#filter"/></svg><span>Filtros</span></button>
+    <label class="control sort"><svg><use href="/art/icons.svg#sort"/></svg><span></span><svg><use href="/art/icons.svg#down"/></svg><select aria-label="Ordenar por" id="sort"></select></label>
+    <div class="view" role="group" aria-label="Visualização">
+      <button class="icon" id="grid" aria-label="Grade" title="Grade"><svg><use href="/art/icons.svg#grid"/></svg></button>
+      <button class="icon" id="list" aria-label="Lista" title="Lista"><svg><use href="/art/icons.svg#list"/></svg></button>
+    </div>
+  </div>
+  <div class="applied" hidden><span></span><button class="link" id="clear">Limpar filtros</button></div>
+  <p id="count" class="sr" role="status"></p>
+  <div id="items"></div>
+  <div class="empty" id="state"><h2>Carregando biblioteca…</h2><p></p><button hidden></button></div>
+  <button id="load-more" hidden>Mostrar mais</button>
+</main>
+<template id="card">
+  <article>
+    <div class="stage">
+      <div class="cover" aria-hidden="true"></div>
+    </div>
+    <div class="info">
+      <h2><button class="open"></button></h2>
+      <p class="subtitle"></p>
+      <div class="meta"><span class="genre"></span><span class="length"><svg><use href="/art/icons.svg#book"/></svg><span></span></span></div>
+    </div>
+    <button class="icon favorite"><svg><use href="/art/icons.svg#heart"/></svg></button>
+    <button class="icon more" aria-controls="menu"><svg><use href="/art/icons.svg#more"/></svg></button>
+  </article>
+</template>
+<div class="options" role="group" aria-label="Ações" popover="auto" id="menu">
+  <button id="edit"><svg><use href="/art/icons.svg#edit"/></svg>Editar</button>
+  <button id="remove" class="danger"><svg><use href="/art/icons.svg#trash"/></svg>Excluir</button>
+</div>
+<dialog id="details" aria-labelledby="details-title">
+  <button class="icon close" aria-label="Fechar"><svg><use href="/art/icons.svg#close"/></svg></button>
+  <div class="stage"><div class="cover" aria-hidden="true"></div></div>
+  <div class="body">
+    <h2 id="details-title"></h2>
+    <p class="subtitle"></p>
+    <dl></dl>
+    <div class="foot"><button class="danger delete">Excluir</button><button class="primary edit">Editar</button></div>
+  </div>
+</dialog>
+<dialog id="filter-dialog" aria-labelledby="filter-title">
+  <form class="body">
+    <h2 id="filter-title">Filtrar catálogo</h2>
+    <button class="icon close" type="button" aria-label="Fechar"><svg><use href="/art/icons.svg#close"/></svg></button>
+    <label>Gênero<select name="genre"></select></label>
+    <label>Autor<select name="authorId"></select></label>
+    <div class="foot"><button class="reset" type="button">Limpar</button><button class="primary">Aplicar filtros</button></div>
+  </form>
+</dialog>
+<dialog id="book-form" aria-labelledby="book-title">
+  <form class="body">
+    <h2 id="book-title">Novo livro</h2>
+    <button class="icon close" aria-label="Fechar" type="button"><svg><use href="/art/icons.svg#close"/></svg></button>
+    <label>Título<input name="title" maxlength="30" required placeholder="Título do livro" autofocus></label>
+    <label>Autor<select name="authorId" required></select></label>
+    <button class="link" id="add-author" type="button">+ Cadastrar autor</button>
+    <label>Gênero<input name="genre" maxlength="20" required list="genres" placeholder="Ex. Fantasia"></label>
+    <label>Número de páginas<input name="pageCount" type="number" min="1" max="2147483647" required inputmode="numeric"></label>
+    <p class="error" role="alert"></p>
+    <div class="foot"><button type="button" class="close">Cancelar</button><button class="primary">Salvar livro</button></div>
+  </form>
+</dialog>
+<dialog id="author-form" aria-labelledby="author-title">
+  <form class="body">
+    <h2 id="author-title">Novo autor</h2>
+    <button class="icon close" aria-label="Fechar" type="button"><svg><use href="/art/icons.svg#close"/></svg></button>
+    <label>Nome<input name="name" maxlength="60" required autofocus placeholder="Nome do autor"></label>
+    <label>Gênero principal<input name="mainGenre" maxlength="60" required list="genres" placeholder="Ex. Romance"></label>
+    <label>Estilo de escrita (opcional)<textarea name="writingStyle" maxlength="500" rows="3"></textarea></label>
+    <p class="error" role="alert"></p>
+    <div class="foot"><button type="button" class="close">Cancelar</button><button class="primary">Salvar autor</button></div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <form class="body">
+    <h2 id="confirm-title">Confirmar exclusão</h2>
+    <p class="warning"></p><p class="error" role="alert"></p>
+    <div class="foot"><button type="button" class="close" autofocus>Cancelar</button><button class="primary destructive">Excluir</button></div>
+  </form>
+</dialog>
+<datalist id="genres"></datalist>
+<div id="toast" role="status"></div>
+</body>
+</html>

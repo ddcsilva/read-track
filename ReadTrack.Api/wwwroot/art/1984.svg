@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+ <rect width="300" height="450" fill="#de3b2b"/>
+ <g font-family="sans-serif" fill="#17151b" text-anchor="middle" font-weight="bold">
+  <text x="154" y="45" font-size="23" letter-spacing="3" textLength="245" lengthAdjust="spacingAndGlyphs">GEORGE ORWELL</text>
+  <text x="152" y="170" font-size="151" font-weight="1000" letter-spacing="-10" textLength="265" lengthAdjust="spacingAndGlyphs" fill="#fff2ca">1984</text>
+ </g>
+ <path d="M0 245q152-138 300 2v81Q150 430 0 322Z" fill="#181619"/>
+ <path d="M0 284Q149 119 300 277Q168 433 0 284" fill="#fff2ca"/>
+ <circle cx="153" cy="276" r="74" fill="#17151b"/>
+ <circle cx="153" cy="276" r="58" fill="#e03826" stroke="#e03826" stroke-width="10" stroke-dasharray="2 5"/>
+ <circle cx="153" cy="276" r="33" fill="#161419"/>
+ <circle cx="176" cy="254" r="10" fill="#fff2ca"/>
+ <path fill="#17151b" d="m0 327 123 40L0 412Zm300 0-122 40 122 39ZM0 445l114-64-70 69H0zm300-2-113-62 71 69h42zm-227 7 54-63-34 63zm154 0-54-63 34 63z"/>
+ <path fill="#181619" d="m122 450 9-54 12-5q-3-5-3-13 0-14 11-14t10 14l-3 13 12 5 9 54Z"/>
+</svg>

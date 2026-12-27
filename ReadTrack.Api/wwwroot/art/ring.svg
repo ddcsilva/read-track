@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0c3734"/><stop offset=".45" stop-color="#21584d"/><stop offset=".78" stop-color="#84a787"/></linearGradient>
+  <path id="tree" d="M0 0-4 17-2 16-8 30-5 28-11 41-7 39-15 55H15L7 39 11 41 5 28 8 30 2 16 4 17Z"/>
+  <g id="edge" fill="none" stroke="#ddbd76" stroke-width="1.6">
+   <path d="M23 424V113Q27 48 150 22M28 422V125Q32 53 150 27M24 169Q11 137 57 63M22 15Q80 47 22 99M22 15Q96 26 116 16M24 388Q27 414 89 428M19 347Q23 386 56 407"/>
+   <path d="m28 102 10-26 14-4-8 14Zm22-38-4-15 31-4-14 13Zm31-27-8-10 23 6Z" fill="#dcb277"/>
+  </g>
+ </defs>
+ <rect width="300" height="450" fill="url(#sky)"/>
+ <circle cx="150" cy="229" r="45" stroke="#f1c372" fill="none" stroke-width="4"/>
+ <circle cx="150" cy="229" r="40" stroke="#ffe8a0" fill="none" stroke-width="1"/>
+ <path d="m150 198 4 16 12 4-12 3-4 16-4-16-12-3 12-3Z" fill="#ffedaf"/>
+ <path fill="#d6ce93" d="m0 283 53-38 33 20 35-40 40 44 28-29 36 21 38-37 40 57V361H0Z"/>
+ <path fill="#407768" d="m0 268 48-16 31 22 42-49-13 40 31-5-5-9 27 18 28-29 22 33 13-10 36-36-15 39 55-5v167H0Z"/>
+ <path fill="#153f38" d="m0 277 72 35 64-34 56 39 66-44 42 16v161H0Z"/>
+ <path fill="#d6b570" d="M131 319q82 8 16 19t38 24q-113-12-44-27t-10-16"/>
+ <g fill="#0a2b29">
+  <use href="#tree" transform="translate(34 221) scale(1.9 3)"/><use href="#tree" transform="translate(65 272) scale(1.4 2)"/>
+  <use href="#tree" transform="translate(266 211) scale(2 3.4)"/><use href="#tree" transform="translate(225 265) scale(1.4 2)"/>
+  <path d="M0 315Q150 382 300 334V450H0Z"/>
+ </g>
+ <g fill="#ffdf91" text-anchor="middle" font-family="serif">
+  <text x="151" y="103" font-size="37" textLength="177" lengthAdjust="spacingAndGlyphs">O SENHOR</text>
+  <text x="151" y="152" font-size="46" textLength="206" lengthAdjust="spacingAndGlyphs">DOS ANÉIS</text>
+  <text x="151" y="393" font-size="23" letter-spacing="1" textLength="185" lengthAdjust="spacingAndGlyphs">J.R.R. TOLKIEN</text>
+  <path d="M67 167h75l8-4 8 4h75l-75 1-8 4-8-4Z"/>
+ </g>
+ <rect x="15" y="11" width="270" height="428" fill="none" stroke="#d7b26d" stroke-width="2"/>
+ <use href="#edge"/><use href="#edge" transform="translate(300) scale(-1 1)"/>
+ <path d="M32 425H268" stroke="#d7b26d"/>
+</svg>

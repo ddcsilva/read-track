@@ -40,7 +40,6 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
     app.MapScalarApiReference(options => options.WithTitle("ReadTrack | API")
         .HideDeveloperTools().HideOpenInAiLinks().DisableTelemetry().DisableAgent().DisableDefaultFonts());
-    app.MapGet("/", () => Results.Redirect("/scalar/")).ExcludeFromDescription();
 }
 else
 {
@@ -48,6 +47,8 @@ else
     app.UseHttpsRedirection();
 }
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
 app.MapControllers();
 app.Run();
 

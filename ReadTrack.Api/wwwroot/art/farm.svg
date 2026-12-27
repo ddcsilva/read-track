@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450">
+ <rect width="300" height="450" fill="#ffc746"/>
+ <g fill="#29211b" font-family="serif" text-anchor="middle" font-weight="bold">
+  <text x="154" y="47" font-size="21" letter-spacing="2.5" textLength="230" lengthAdjust="spacingAndGlyphs">GEORGE ORWELL</text>
+  <text x="153" y="106" font-size="51" textLength="233" lengthAdjust="spacingAndGlyphs">A REVOLUÇÃO</text>
+  <text x="154" y="164" font-size="62" textLength="236" lengthAdjust="spacingAndGlyphs">DOS BICHOS</text>
+ </g>
+ <path stroke="#382312" d="M32 62h241M36 175h232"/>
+ <circle cx="145" cy="293" r="88" fill="#fff1bf"/>
+ <path fill="#e55a24" d="M0 283Q111 260 300 325V450H0Z"/>
+ <path fill="#aa321b" d="M0 370Q137 296 300 272V450H0Z"/>
+ <path fill="#25201e" d="M210 305 217 241 206 242 232 218 255 241 245 241 254 293Z"/>
+ <g transform="translate(231 236) rotate(32)" fill="#241f1a">
+  <path id="blade" d="M-1 0v-51H10v36H2V0Z"/>
+  <use href="#blade" transform="rotate(90)"/><use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(270)"/>
+ </g>
+ <path fill="#25201e" d="M0 338Q80 298 131 311L167 291 155 316 186 342 203 339 209 364 188 377 146 379 132 422 113 422 116 385 76 389 69 420H46L46 377 0 376Z"/>
+ <path d="m130 331-12-35 25 17Z" fill="#241d18"/>
+ <circle cx="162" cy="343" r="4" fill="#ffd357"/>
+ <path fill="#25201e" d="M0 404q215 26 300-35v81H0ZM26 292V260l18-14 18 14v32H48v-17h-7v17Zm45 1v-42l10-7 9 7v45Z"/>
+ <path d="M262 307v81m22-87v82m-32-54 48-13m-48 35 48-13" stroke="#241f1a" stroke-width="6"/>
+</svg>

@@ -38,6 +38,19 @@ public sealed class CatalogApiTests : IDisposable
         _client = _factory.CreateClient();
     }
 
+    [Theory]
+    [InlineData("/", "text/html")]
+    [InlineData("/style.css", "text/css")]
+    [InlineData("/app.js", "text/javascript")]
+    [InlineData("/api.js", "text/javascript")]
+    [InlineData("/art/library.svg", "image/svg+xml")]
+    public async Task Library_StaticAssets_AreServedByApi(string path, string mediaType)
+    {
+        var response = await _client.GetAsync(path, TestContext.Current.CancellationToken);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(mediaType, response.Content.Headers.ContentType?.MediaType);
+    }
+
     [Fact]
     public async Task ListAuthors_SeedData_ReturnsOrderedAuthorsAndSupportsPagination()
     {
