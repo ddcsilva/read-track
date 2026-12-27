@@ -1,97 +1,134 @@
 # ReadTrack
 
 [![CI](https://github.com/ddcsilva/ReadTrack/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/ddcsilva/ReadTrack/actions/workflows/ci.yml)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
+![ASP.NET Core 10](https://img.shields.io/badge/ASP.NET%20Core%2010-57606A?style=flat)
+![JavaScript](https://img.shields.io/badge/JavaScript-57606A?style=flat)
+[![MIT license](https://img.shields.io/badge/License-MIT-57606A?style=flat)](LICENSE)
 
-API REST em C# para catalogar autores e livros. Permite consultar a bibliografia de um autor, cadastrar obras e atualizar os dados do acervo. Para evitar exclusões acidentais, a API bloqueia a remoção de autores que ainda têm livros vinculados.
+ReadTrack is a personal library app for cataloging books and authors. Search your shelves by title or author, filter by genre, and see how many books and pages you have in your collection.
 
-[Executar localmente](#execução-local) · [Rotas](#rotas) · [Exemplos HTTP](ReadTrack.Api/ReadTrack.Api.http) · [Testes](#testes)
+[Getting started](#getting-started) · [Usage](#usage) · [API reference](#api-reference) · [Tests](#tests)
 
-![Documentação interativa do ReadTrack no Scalar com os filtros de livros e um exemplo de resposta para 1984](docs/images/livros.png)
+![ReadTrack showing three books with illustrated covers, author names, genres, page counts and favorite controls](docs/images/biblioteca.png)
 
-## Execução local
+## Features
 
-Instale o [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) e execute os comandos abaixo.
+- Browse a grid of covers or switch to a list. Sort books by title, author or page count.
+- Add a new author while entering a book without losing the details you have typed.
+- Edit book details, reassign books to another author and remove records. The API blocks deletion of authors who still have books.
+- Mark favorites and switch between light and dark themes. Favorites, theme and layout preferences stay in the current browser.
 
-```bash
+<a id="arquitetura-e-tecnologias"></a>
+
+## Tech stack
+
+| Component | Technology | Role |
+| --- | --- | --- |
+| [Web interface](ReadTrack.Api/wwwroot) | HTML, CSS, native JavaScript modules, SVG | Renders the catalog and calls the REST API |
+| `Api` and `Presentation` | C#, ASP.NET Core 10, NLog, OpenAPI, Scalar | Serve the interface, register dependencies, route requests, handle errors and document the API |
+| `Service` and `Service.Contracts` | C# services and interfaces | Apply catalog rules and map entities to response DTOs |
+| `Repository` and `Contracts` | Entity Framework Core 10, SQLite, SQL Server | Run asynchronous queries and persist changes |
+| `Entities` and `Shared` | C# models, records and validation attributes | Define entities, request constraints and response formats |
+| `Tests` | xUnit, WebApplicationFactory, in-memory SQLite | Exercise the HTTP endpoints and check delivery of frontend assets |
+
+<a id="execução-local"></a>
+
+## Getting started
+
+Install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). ASP.NET Core serves the frontend and API together, so a single command starts both.
+
+```sh
 git clone https://github.com/ddcsilva/ReadTrack.git
 cd ReadTrack
 dotnet restore --locked-mode
 dotnet run --project ReadTrack.Api
 ```
 
-O perfil local inicia a API em [localhost:5070](http://localhost:5070) e cria o arquivo SQLite `ReadTrack.Api/readtrack.db` na primeira execução. O catálogo inicial contém George Orwell, J. R. R. Tolkien e três livros. Os dados persistem entre execuções.
+Open [ReadTrack on localhost](http://localhost:5070/). With the default development profile and no SQL Server connection configured, the app creates `ReadTrack.Api/readtrack.db` on first launch. The initial library contains three books by George Orwell and J. R. R. Tolkien. Changes persist between runs.
 
-Abra o [Scalar](http://localhost:5070/scalar/) para testar as rotas ou consulte o [documento OpenAPI](http://localhost:5070/openapi/v1.json). Para buscar os livros de George Orwell, execute em outro terminal.
+> **Local use only.** The API has no authentication or authorization. Keep it on localhost until you have configured access controls, HTTPS and secure credential storage. Outside `Development`, the app requires SQL Server and disables the Scalar and OpenAPI endpoints.
 
-```bash
+## Usage
+
+The interface is in Brazilian Portuguese. Search for `Orwell` to find *1984* and *A Revolução dos Bichos*. Select **Novo livro** to add a book. If the author is missing, select **Cadastrar autor** in the same form. Use the three-dot menu on a book or author to edit or delete it.
+
+<a id="api"></a>
+
+### Query the API
+
+With ReadTrack running, try the same author lookup in a second terminal.
+
+```sh
 curl "http://localhost:5070/api/books?authorId=c9d4c053-49b6-410c-bc78-2d54a9991870"
 ```
 
-No catálogo inicial, a consulta retorna *1984* e *A Revolução dos Bichos*. O arquivo [ReadTrack.Api.http](ReadTrack.Api/ReadTrack.Api.http) também demonstra como cadastrar um autor, vincular um livro, atualizar o número de páginas e remover os dados de teste.
+The seeded database returns `200 OK` and a JSON array with Orwell’s two books. [ReadTrack.Api.http](ReadTrack.Api/ReadTrack.Api.http) walks through creating an author, adding a book, updating its page count, testing the deletion rule and removing the sample records.
 
-## Rotas
+[Try Scalar locally](http://localhost:5070/scalar/) · [OpenAPI document](http://localhost:5070/openapi/v1.json) · [Scalar screenshot](docs/images/livros.png)
 
-| Operação | Autores | Livros | Sucesso |
+<a id="rotas"></a>
+
+### API reference
+
+| Action | Authors | Books | Success |
 | --- | --- | --- | --- |
-| Listar | `GET /api/authors` | `GET /api/books` | `200` |
-| Consultar por ID | `GET /api/authors/{id}` | `GET /api/books/{id}` | `200` |
-| Cadastrar | `POST /api/authors` | `POST /api/books` | `201` com `Location` |
-| Substituir dados | `PUT /api/authors/{id}` | `PUT /api/books/{id}` | `204` |
-| Excluir | `DELETE /api/authors/{id}` | `DELETE /api/books/{id}` | `204` |
+| List | `GET /api/authors` | `GET /api/books` | `200` |
+| Get by ID | `GET /api/authors/{id}` | `GET /api/books/{id}` | `200` |
+| Create | `POST /api/authors` | `POST /api/books` | `201` with a `Location` header |
+| Replace | `PUT /api/authors/{id}` | `PUT /api/books/{id}` | `204` |
+| Delete | `DELETE /api/authors/{id}` | `DELETE /api/books/{id}` | `204` |
 
-- As listas usam `page=1` e `pageSize=20` por padrão, com até 100 itens por página. Os autores são ordenados por nome e os livros por título. O ID desempata resultados iguais.
-- Em `GET /api/books`, o filtro opcional `authorId` é aplicado antes da paginação.
-- O cadastro de autor exige `name` e `mainGenre` (até 60 caracteres cada). O campo `writingStyle` é opcional e aceita até 500 caracteres.
-- Cada livro requer `title` (até 30 caracteres), `genre` (até 20), `pageCount` positivo e `authorId` de um autor existente. Um `PUT` pode transferir o livro para outro autor.
+<details>
+<summary>Pagination, input limits and error responses</summary>
 
-Os erros seguem o formato **Problem Details**. Dados inválidos retornam `400`, um recurso ausente retorna `404` e a tentativa de excluir um autor com livros retorna `409`. Nesse caso, transfira ou remova os livros antes de excluir o autor.
+- Both lists default to `page=1` and `pageSize=20`, with up to 100 items per page. The API sorts authors by name and books by title, breaking ties by ID. The optional `authorId` filter on `GET /api/books` applies before pagination.
+- Authors require `name` and `mainGenre` (up to 60 characters each). The optional `writingStyle` field accepts up to 500 characters.
+- Books require `title` (up to 30 characters), `genre` (up to 20), a positive integer `pageCount` and an existing `authorId`. Use `PUT` to change the author.
+- Errors use **Problem Details**. Invalid input returns `400`, a missing resource returns `404` and deleting an author with books returns `409`. Reassign or remove those books before retrying.
 
-## Arquitetura e tecnologias
+</details>
 
-| Projetos | Responsabilidade |
-| --- | --- |
-| `Api` e `Presentation` | ASP.NET Core 10, controllers, injeção de dependências, tratamento de erros, NLog e documentação OpenAPI com Scalar |
-| `Service` e `Service.Contracts` | Regras do catálogo e conversão explícita entre entidades e DTOs |
-| `Repository` e `Contracts` | Entity Framework Core 10, consultas assíncronas, persistência e migrações do SQL Server |
-| `Entities` e `Shared` | Modelos de domínio, contratos HTTP e validação de entrada |
-| `Tests` | Testes de integração com xUnit, WebApplicationFactory e SQLite em memória |
+## Technical decisions
 
-## SQL Server
+**Protect books during author deletion.** The [author repository](ReadTrack.Repository/AuthorRepository.cs) checks for linked books in the delete statement itself. This closes the gap between a separate check and deletion, where another request could add a book that would then be deleted by the database’s cascade rule.
 
-A API usa SQL Server quando a variável `ConnectionStrings__sqlConnection` está definida. O SQLite é uma alternativa local exclusiva do ambiente `Development` e usa `EnsureCreated`. As [migrações](ReadTrack.Repository/Migrations) se aplicam apenas ao SQL Server.
+**Keep local setup simple.** The development profile uses SQLite with `EnsureCreated` so you can try the library without a database server. Setting `ConnectionStrings__sqlConnection` selects SQL Server instead. The [EF Core migrations](ReadTrack.Repository/Migrations) apply only to SQL Server.
 
-Para usar uma instância acessível do SQL Server, forneça a string de conexão no ambiente do processo. Em Bash, o comando abaixo permite inseri-la sem gravar o valor no histórico do terminal.
+### SQL Server
+
+Stop the local app and verify the target database before applying migrations. Use an accessible SQL Server instance and an account with permission to apply the schema changes. Run these commands from the repository root in Bash. The prompt hides the connection string and keeps its value out of shell history.
 
 ```bash
-read -rsp "Conexão do SQL Server: " ConnectionStrings__sqlConnection
+read -rsp "SQL Server connection string: " ConnectionStrings__sqlConnection
 export ConnectionStrings__sqlConnection
 dotnet tool restore
 dotnet ef database update --project ReadTrack.Repository --startup-project ReadTrack.Api
 dotnet run --project ReadTrack.Api
 ```
 
-Confira o banco de destino antes de aplicar as migrações. Para voltar ao SQLite, encerre a API, execute `unset ConnectionStrings__sqlConnection` e reinicie o perfil local.
+To switch back to SQLite, stop the app, run `unset ConnectionStrings__sqlConnection` and restart the development profile.
 
-> **Uso em rede**
->
-> A API não implementa autenticação nem autorização. Mantenha a demonstração em localhost. Antes de expor o serviço a terceiros, configure controle de acesso, HTTPS e armazenamento seguro das credenciais. Fora de `Development`, a conexão com o SQL Server é obrigatória e as rotas do Scalar e do OpenAPI ficam desativadas.
+<a id="testes"></a>
 
-## Testes
+## Tests
 
-```bash
+Run from the repository root. Each integration test uses its own in-memory SQLite database. No running API or SQL Server instance is required.
+
+```sh
 dotnet restore --locked-mode
 dotnet build -c Release --no-restore -warnaserror
 dotnet test -c Release --no-build
 dotnet list package --vulnerable --include-transitive
 ```
 
-Cada teste cria seu próprio banco em memória. A suíte cobre as operações de escrita e leitura, filtros, paginação, validação, integridade dos vínculos, respostas de erro e disponibilidade da documentação por ambiente. O [GitHub Actions](.github/workflows/ci.yml) também verifica se o modelo do EF Core tem mudanças pendentes de migração.
+The [integration suite](ReadTrack.Tests/CatalogApiTests.cs) covers catalog operations, filtering, pagination, validation, author–book relationships, error responses, static assets and environment-specific documentation routes. [GitHub Actions](.github/workflows/ci.yml) also checks for model changes that need a SQL Server migration.
 
-## Histórico
+<a id="histórico"></a>
 
-Os [22 commits iniciais](https://github.com/ddcsilva/ReadTrack/commits/f96735e) registram Danilo Silva como autor entre 13 e 15 de abril de 2025. O histórico e os arquivos dessa versão não identificam curso, tutorial ou artigo de origem.
+## Origin and credits
 
-## Licença
+The [first 22 commits](https://github.com/ddcsilva/ReadTrack/commits/f96735e06fdfd95dc9315d5e815862b3a49b2059) credit Danilo Silva and date from April 13–15, 2025. The original files and commit messages do not identify a course, tutorial or article as the source.
 
-O ReadTrack é distribuído sob a [licença MIT](LICENSE). As dependências mantêm suas respectivas licenças.
+<a id="licença"></a>
+
+ReadTrack uses the [MIT license](LICENSE). The [DM Sans font](ReadTrack.Api/wwwroot/fonts/OFL.txt) is licensed under the SIL Open Font License 1.1. Other dependencies retain their respective licenses.
