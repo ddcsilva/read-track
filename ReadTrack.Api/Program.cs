@@ -1,43 +1,54 @@
-using NLog;
-using Microsoft.AspNetCore.HttpOverrides;
+using Microsoft.AspNetCore.Mvc.Formatters;
+using Microsoft.EntityFrameworkCore;
+using NLog.Extensions.Logging;
 using ReadTrack.Api.Extensions;
 using ReadTrack.Api.Handlers;
+using ReadTrack.Presentation;
+using ReadTrack.Repository;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.WebHost.ConfigureKestrel(options => options.AddServerHeader = false);
 
-LogManager.Setup().LoadConfigurationFromFile(string.Concat(Directory.GetCurrentDirectory(), "/nlog.config"));
-
-builder.Services.ConfigureCors();
-builder.Services.ConfigureIISIntegration();
-builder.Services.ConfigureLoggerService();
-builder.Services.ConfigureSqlContext(builder.Configuration);
-builder.Services.ConfigureRepositoryManager();
-builder.Services.ConfigureServiceManager();
+builder.Logging.ClearProviders().AddNLog();
+builder.Services.AddCatalog();
+builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
-builder.Services.AddAutoMapper(typeof(Program));
-builder.Services.AddControllers()
-    .AddApplicationPart(typeof(ReadTrack.Presentation.AssemblyReference).Assembly);
+builder.Services.AddControllers(options => options.OutputFormatters.RemoveType<StringOutputFormatter>())
+    .AddApplicationPart(typeof(AssemblyReference).Assembly);
+builder.Services.AddCatalogDocumentation();
 
 var app = builder.Build();
-
-app.UseExceptionHandler(options => { });
-
-if (app.Environment.IsProduction())
+app.UseExceptionHandler();
+app.UseStatusCodePages();
+app.Use(async (context, next) =>
 {
-    app.UseHsts();
-}
-
-app.UseHttpsRedirection();
-app.UseStaticFiles();
-
-app.UseForwardedHeaders(new ForwardedHeadersOptions
-{
-    ForwardedHeaders = ForwardedHeaders.All
+    context.Response.Headers.XContentTypeOptions = "nosniff";
+    context.Response.Headers.XFrameOptions = "DENY";
+    await next(context);
 });
 
-app.UseCors("CorsPolicy");
-app.UseAuthorization();
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<RepositoryContext>();
+    if (db.Database.IsSqlite())
+        await db.Database.EnsureCreatedAsync();
+}
+
+if (app.Environment.IsDevelopment())
+{
+    app.MapOpenApi();
+    app.MapScalarApiReference(options => options.WithTitle("ReadTrack | API")
+        .HideDeveloperTools().HideOpenInAiLinks().DisableTelemetry().DisableAgent().DisableDefaultFonts());
+    app.MapGet("/", () => Results.Redirect("/scalar/")).ExcludeFromDescription();
+}
+else
+{
+    app.UseHsts();
+    app.UseHttpsRedirection();
+}
 
 app.MapControllers();
-
 app.Run();
+
+public partial class Program;

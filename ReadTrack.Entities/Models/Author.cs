@@ -10,13 +10,13 @@ public class Author
 
     [Required(ErrorMessage = "O nome do autor é obrigatório.")]
     [MaxLength(60, ErrorMessage = "O nome do autor pode ter no máximo 60 caracteres.")]
-    public string? Name { get; set; }
+    public required string Name { get; set; }
 
     [Required(ErrorMessage = "O gênero principal é obrigatório.")]
     [MaxLength(60, ErrorMessage = "O gênero principal pode ter no máximo 60 caracteres.")]
-    public string? MainGenre { get; set; }
+    public required string MainGenre { get; set; }
 
     public string? WritingStyle { get; set; }
 
-    public ICollection<Book>? Books { get; set; }
+    public ICollection<Book> Books { get; set; } = [];
 }

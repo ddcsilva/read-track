@@ -1,6 +1,59 @@
-@ReadTrack.Api_HostAddress = http://localhost:5070
+@host = http://localhost:5070
+@orwell = c9d4c053-49b6-410c-bc78-2d54a9991870
 
-GET {{ReadTrack.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Autores do catálogo
+GET {{host}}/api/authors?page=1&pageSize=10
+
+### Livros de George Orwell
+GET {{host}}/api/books?authorId={{orwell}}
+
+### Execute as próximas requisições em ordem para cadastrar e remover os dados de teste.
+# @name author
+POST {{host}}/api/authors
+Content-Type: application/json
+
+{
+  "name": "Machado de Assis",
+  "mainGenre": "Romance",
+  "writingStyle": "Realista"
+}
 
 ###
+@authorId = {{author.response.body.$.id}}
+GET {{host}}/api/authors/{{authorId}}
+
+###
+# @name book
+POST {{host}}/api/books
+Content-Type: application/json
+
+{
+  "title": "Dom Casmurro",
+  "pageCount": 256,
+  "genre": "Romance",
+  "authorId": "{{authorId}}"
+}
+
+###
+@bookId = {{book.response.body.$.id}}
+PUT {{host}}/api/books/{{bookId}}
+Content-Type: application/json
+
+{
+  "title": "Dom Casmurro",
+  "pageCount": 240,
+  "genre": "Romance",
+  "authorId": "{{authorId}}"
+}
+
+###
+GET {{host}}/api/books/{{bookId}}
+
+### Deve retornar 409 enquanto houver um livro vinculado
+DELETE {{host}}/api/authors/{{authorId}}
+
+###
+DELETE {{host}}/api/books/{{bookId}}
+
+###
+DELETE {{host}}/api/authors/{{authorId}}

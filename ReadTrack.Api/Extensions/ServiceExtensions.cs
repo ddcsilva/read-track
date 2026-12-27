@@ -1,6 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using ReadTrack.Contracts;
-using ReadTrack.LoggerService;
 using ReadTrack.Repository;
 using ReadTrack.Service;
 using ReadTrack.Service.Contracts;
@@ -9,29 +8,23 @@ namespace ReadTrack.Api.Extensions;
 
 public static class ServiceExtensions
 {
-    public static void ConfigureCors(this IServiceCollection services)
+    public static void AddCatalog(this IServiceCollection services)
     {
-        services.AddCors(options =>
+        services.AddScoped<IAuthorRepository, AuthorRepository>();
+        services.AddScoped<IBookRepository, BookRepository>();
+        services.AddScoped<IAuthorService, AuthorService>();
+        services.AddScoped<IBookService, BookService>();
+
+        services.AddDbContext<RepositoryContext>((provider, options) =>
         {
-            options.AddPolicy("CorsPolicy", builder =>
-                builder.AllowAnyOrigin()
-                       .AllowAnyMethod()
-                       .AllowAnyHeader());
+            var config = provider.GetRequiredService<IConfiguration>();
+            var sql = config.GetConnectionString("sqlConnection");
+            if (!string.IsNullOrWhiteSpace(sql))
+                options.UseSqlServer(sql);
+            else if (provider.GetRequiredService<IHostEnvironment>().IsDevelopment())
+                options.UseSqlite(config.GetConnectionString("sqlite"));
+            else
+                throw new InvalidOperationException("Configure ConnectionStrings__sqlConnection para o SQL Server.");
         });
     }
-
-    public static void ConfigureIISIntegration(this IServiceCollection services)
-    {
-        services.Configure<IISOptions>(options =>
-        {
-            // Configurações padrões. Por enquanto não há necessidade de alterações.
-        });
-    }
-
-    public static void ConfigureLoggerService(this IServiceCollection services) => services.AddSingleton<ILoggerManager, LoggerManager>();
-    public static void ConfigureRepositoryManager(this IServiceCollection services) => services.AddScoped<IRepositoryManager, RepositoryManager>();
-    public static void ConfigureServiceManager(this IServiceCollection services) => services.AddScoped<IServiceManager, ServiceManager>();
-    public static void ConfigureSqlContext(this IServiceCollection services, IConfiguration configuration) =>
-        services.AddDbContext<RepositoryContext>(opts =>
-            opts.UseSqlServer(configuration.GetConnectionString("sqlConnection")));
 }

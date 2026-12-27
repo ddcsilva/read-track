@@ -1,32 +1,25 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
-using ReadTrack.Contracts;
-using ReadTrack.Entities;
-using System.Net;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.EntityFrameworkCore;
+using ReadTrack.Service.Contracts;
 
 namespace ReadTrack.Api.Handlers;
 
-public class GlobalExceptionHandler : IExceptionHandler
+public sealed class GlobalExceptionHandler(ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
 {
-    private readonly ILoggerManager _logger;
-
-    public GlobalExceptionHandler(ILoggerManager logger)
+    public async ValueTask<bool> TryHandleAsync(HttpContext context, Exception exception, CancellationToken ct)
     {
-        _logger = logger;
-    }
-
-    public async ValueTask<bool> TryHandleAsync(HttpContext httpContext, Exception exception, CancellationToken cancellationToken)
-    {
-        httpContext.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
-        httpContext.Response.ContentType = "application/json";
-
-        _logger.LogError($"Algo deu errado: {exception.Message}");
-
-        await httpContext.Response.WriteAsync(new ErrorDetails()
+        var (status, title) = exception switch
         {
-            StatusCode = httpContext.Response.StatusCode,
-            Message = "Internal Server Error.",
-        }.ToString());
+            NotFoundException => (StatusCodes.Status404NotFound, exception.Message),
+            AuthorHasBooksException => (StatusCodes.Status409Conflict, exception.Message),
+            DbUpdateConcurrencyException => (StatusCodes.Status409Conflict, "O registro foi alterado ou excluído."),
+            _ => (StatusCodes.Status500InternalServerError, "Erro interno no servidor.")
+        };
 
+        if (status == StatusCodes.Status500InternalServerError)
+            logger.LogError("Falha {ExceptionType} na requisição {TraceId}", exception.GetType().Name, context.TraceIdentifier);
+
+        await Results.Problem(title: title, statusCode: status).ExecuteAsync(context);
         return true;
     }
 }

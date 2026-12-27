@@ -1,12 +1,8 @@
-﻿using System.Linq.Expressions;
-
 namespace ReadTrack.Contracts;
 
-public interface IRepositoryBase<T>
+public interface IRepositoryBase<T> where T : class
 {
-    IQueryable<T> FindAll(bool trackChanges);
-    IQueryable<T> FindByCondition(Expression<Func<T, bool>> expression, bool trackChanges);
-    void Create(T entity);
-    void Update(T entity);
-    void Delete(T entity);
+    ValueTask<T?> FindAsync(Guid id, CancellationToken ct);
+    void Add(T entity);
+    Task SaveAsync(CancellationToken ct);
 }

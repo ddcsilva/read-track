@@ -1,6 +1,9 @@
-﻿namespace ReadTrack.Contracts;
+using ReadTrack.Entities.Models;
 
-public interface IBookRepository
+namespace ReadTrack.Contracts;
+
+public interface IBookRepository : IRepositoryBase<Book>
 {
-    // Em breve adicionaremos métodos específicos
+    Task<List<Book>> ListAsync(Guid? authorId, int offset, int limit, CancellationToken ct);
+    Task<bool> DeleteAsync(Guid id, CancellationToken ct);
 }

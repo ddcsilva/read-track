@@ -1,19 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFramework>net8.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<PackageReference Include="AutoMapper" Version="14.0.0" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<ProjectReference Include="..\ReadTrack.Contracts\ReadTrack.Contracts.csproj" />
-		<ProjectReference Include="..\ReadTrack.LoggerService\ReadTrack.LoggerService.csproj" />
-		<ProjectReference Include="..\ReadTrack.Service.Contracts\ReadTrack.Service.Contracts.csproj" />
-	</ItemGroup>
-
+  <ItemGroup>
+    <ProjectReference Include="..\ReadTrack.Contracts\ReadTrack.Contracts.csproj" />
+    <ProjectReference Include="..\ReadTrack.Service.Contracts\ReadTrack.Service.Contracts.csproj" />
+  </ItemGroup>
 </Project>

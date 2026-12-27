@@ -361,4 +361,15 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-/ReadTrack.Api/internal_logs/internallog.txt
+
+# Local databases, diagnostics and secrets
+*.db
+*.db-*
+internal_logs/
+logs/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+appsettings.Local.json

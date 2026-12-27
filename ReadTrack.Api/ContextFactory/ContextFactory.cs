@@ -1,23 +1,17 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using ReadTrack.Repository;
 
 namespace ReadTrack.Api.ContextFactory;
 
-public class RepositoryContextFactory : IDesignTimeDbContextFactory<RepositoryContext>
+// The migration history belongs to SQL Server. SQLite is only used for local demos.
+public sealed class RepositoryContextFactory : IDesignTimeDbContextFactory<RepositoryContext>
 {
     public RepositoryContext CreateDbContext(string[] args)
     {
-        var configuration = new ConfigurationBuilder()
-            .SetBasePath(Directory.GetCurrentDirectory())
-            .AddJsonFile("appsettings.json")
-            .Build();
+        var options = new DbContextOptionsBuilder<RepositoryContext>()
+            .UseSqlServer(Environment.GetEnvironmentVariable("ConnectionStrings__sqlConnection"));
 
-        var builder = new DbContextOptionsBuilder<RepositoryContext>()
-            .UseSqlServer(configuration.GetConnectionString("sqlConnection"),
-                b => b.MigrationsAssembly("ReadTrack.Repository"));
-
-
-        return new RepositoryContext(builder.Options);
+        return new RepositoryContext(options.Options);
     }
 }

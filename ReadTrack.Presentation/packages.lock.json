@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0": {
+      "readtrack.service.contracts": {
+        "type": "Project",
+        "dependencies": {
+          "ReadTrack.Shared": "[1.0.0, )"
+        }
+      },
+      "readtrack.shared": {
+        "type": "Project"
+      }
+    }
+  }
+}

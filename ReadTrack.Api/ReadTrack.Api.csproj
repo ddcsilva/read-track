@@ -1,28 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
-	<PropertyGroup>
-		<TargetFramework>net8.0</TargetFramework>
-		<Nullable>enable</Nullable>
-		<ImplicitUsings>enable</ImplicitUsings>
-	</PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.16" />
+    <PackageReference Include="Scalar.AspNetCore" Version="3.6.0" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="6.3.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.16" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.5" />
+    <PackageReference Include="SQLite" Version="3.55.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
 
-	<ItemGroup>
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.15">
-			<PrivateAssets>all</PrivateAssets>
-			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-		</PackageReference>
-	</ItemGroup>
-
-	<PropertyGroup>
-		<InvariantGlobalization>false</InvariantGlobalization>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<ProjectReference Include="..\ReadTrack.Contracts\ReadTrack.Contracts.csproj" />
-		<ProjectReference Include="..\ReadTrack.LoggerService\ReadTrack.LoggerService.csproj" />
-		<ProjectReference Include="..\ReadTrack.Presentation\ReadTrack.Presentation.csproj" />
-		<ProjectReference Include="..\ReadTrack.Repository\ReadTrack.Repository.csproj" />
-		<ProjectReference Include="..\ReadTrack.Service\ReadTrack.Service.csproj" />
-	</ItemGroup>
-
+  <ItemGroup>
+    <ProjectReference Include="..\ReadTrack.Contracts\ReadTrack.Contracts.csproj" />
+    <ProjectReference Include="..\ReadTrack.Presentation\ReadTrack.Presentation.csproj" />
+    <ProjectReference Include="..\ReadTrack.Repository\ReadTrack.Repository.csproj" />
+    <ProjectReference Include="..\ReadTrack.Service\ReadTrack.Service.csproj" />
+  </ItemGroup>
 </Project>

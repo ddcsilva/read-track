@@ -1,13 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35913.81 d17.13
+VisualStudioVersion = 17.13.35913.81
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReadTrack.Api", "ReadTrack.Api\ReadTrack.Api.csproj", "{3D5C6E60-E0A1-4393-8C2D-A7F91276C0CB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReadTrack.Contracts", "ReadTrack.Contracts\ReadTrack.Contracts.csproj", "{73585B23-9206-4280-89EE-F3B7AF05D59B}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReadTrack.LoggerService", "ReadTrack.LoggerService\ReadTrack.LoggerService.csproj", "{DC80D41B-BEB5-481A-ABD3-A4FF6D52CC44}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReadTrack.Entities", "ReadTrack.Entities\ReadTrack.Entities.csproj", "{AC2BB749-F7CC-4E2E-A10D-6BBAB81EB637}"
 EndProject
@@ -35,10 +33,6 @@ Global
 		{73585B23-9206-4280-89EE-F3B7AF05D59B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{73585B23-9206-4280-89EE-F3B7AF05D59B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{73585B23-9206-4280-89EE-F3B7AF05D59B}.Release|Any CPU.Build.0 = Release|Any CPU
-		{DC80D41B-BEB5-481A-ABD3-A4FF6D52CC44}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{DC80D41B-BEB5-481A-ABD3-A4FF6D52CC44}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{DC80D41B-BEB5-481A-ABD3-A4FF6D52CC44}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{DC80D41B-BEB5-481A-ABD3-A4FF6D52CC44}.Release|Any CPU.Build.0 = Release|Any CPU
 		{AC2BB749-F7CC-4E2E-A10D-6BBAB81EB637}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{AC2BB749-F7CC-4E2E-A10D-6BBAB81EB637}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AC2BB749-F7CC-4E2E-A10D-6BBAB81EB637}.Release|Any CPU.ActiveCfg = Release|Any CPU
