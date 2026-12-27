@@ -1,6 +1,7 @@
 # ReadTrack
 
 [![CI](https://github.com/ddcsilva/ReadTrack/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/ddcsilva/ReadTrack/actions/workflows/ci.yml)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue.svg)](LICENSE)
 
 API REST em C# para catalogar autores e livros. Permite consultar a bibliografia de um autor, cadastrar obras e atualizar os dados do acervo. Para evitar exclusões acidentais, a API bloqueia a remoção de autores que ainda têm livros vinculados.
 
@@ -87,8 +88,10 @@ dotnet list package --vulnerable --include-transitive
 
 Cada teste cria seu próprio banco em memória. A suíte cobre as operações de escrita e leitura, filtros, paginação, validação, integridade dos vínculos, respostas de erro e disponibilidade da documentação por ambiente. O [GitHub Actions](.github/workflows/ci.yml) também verifica se o modelo do EF Core tem mudanças pendentes de migração.
 
-## Histórico e licença
+## Histórico
 
 Os [22 commits iniciais](https://github.com/ddcsilva/ReadTrack/commits/f96735e) registram Danilo Silva como autor entre 13 e 15 de abril de 2025. O histórico e os arquivos dessa versão não identificam curso, tutorial ou artigo de origem.
 
-O repositório original não especifica uma licença de uso ou redistribuição. As dependências mantêm suas respectivas licenças.
+## Licença
+
+O ReadTrack é distribuído sob a [licença MIT](LICENSE). As dependências mantêm suas respectivas licenças.
